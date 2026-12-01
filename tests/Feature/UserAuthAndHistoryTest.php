@@ -110,6 +110,20 @@ class UserAuthAndHistoryTest extends TestCase
         $response->assertSee('Maya Sari');
         $response->assertSee('Tanya Kamar Deluxe');
         $response->assertSee('maya_session_123');
+        $response->assertSee('id="password-fields" class="hidden space-y-3.5"', false);
+    }
+
+    public function test_landing_page_includes_facility_and_pms_sections_without_public_staff_footer_link(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('The Verandah Restaurant')
+            ->assertSee('Aegora Spa & Wellness', false)
+            ->assertSee('Real-Time Room Availability Sync')
+            ->assertDontSee('Login Portal Staff');
+
+        $this->get('/fasilitas-dining')->assertRedirect(route('landing') . '#fasilitas');
+        $this->get('/integrasi-pms')->assertRedirect(route('landing') . '#integrasi');
     }
 
     public function test_authenticated_user_can_update_profile(): void
@@ -122,7 +136,7 @@ class UserAuthAndHistoryTest extends TestCase
             'role' => 'user',
         ]);
 
-        $response = $this->actingAs($user)->post('/profile', [
+        $response = $this->actingAs($user)->put('/profile', [
             'name' => 'Nama Baru Hendra',
             'phone' => '0822222222',
             'email' => 'baru@example.com',
@@ -136,6 +150,39 @@ class UserAuthAndHistoryTest extends TestCase
             'phone' => '0822222222',
             'email' => 'baru@example.com',
         ]);
+
+        $this->assertTrue(Hash::check('oldpassword', $user->fresh()->getAuthPassword()));
+        $this->actingAs($user)->get('/profile')
+            ->assertSee('Nama Baru Hendra')
+            ->assertSee('baru@example.com');
+        $this->get('/')
+            ->assertSee('Nama Baru He');
+    }
+
+    public function test_profile_password_changes_only_with_matching_confirmation(): void
+    {
+        $user = User::create([
+            'name' => 'Dina Putri',
+            'email' => 'dina@example.com',
+            'password' => Hash::make('oldpassword'),
+            'role' => 'user',
+        ]);
+
+        $this->actingAs($user)->put('/profile', [
+            'name' => 'Dina Putri',
+            'email' => 'dina@example.com',
+            'password' => 'newpassword',
+            'password_confirmation' => 'incorrect',
+        ])->assertSessionHasErrors('password');
+        $this->assertTrue(Hash::check('oldpassword', $user->fresh()->getAuthPassword()));
+
+        $this->put('/profile', [
+            'name' => 'Dina Putri',
+            'email' => 'dina@example.com',
+            'password' => 'newpassword',
+            'password_confirmation' => 'newpassword',
+        ])->assertSessionHas('success');
+        $this->assertTrue(Hash::check('newpassword', $user->fresh()->getAuthPassword()));
     }
 
     public function test_user_message_links_to_authenticated_user_id(): void

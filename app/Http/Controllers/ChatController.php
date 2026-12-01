@@ -241,7 +241,7 @@ class ChatController extends Controller
             Message::create([
                 'conversation_id' => $conversation->id,
                 'role' => 'assistant',
-                'content' => "✅ **Konfirmasi Pemesanan Kamar Aegora Hotel**\n\n"
+                'content' => "**Konfirmasi Pemesanan Kamar Aegora Hotel**\n\n"
                     . "• **Kode Booking:** `{$bookingCode}`\n"
                     . "• **Nama Tamu:** {$booking->guest_name} ({$booking->guest_phone})\n"
                     . "• **Tipe Kamar:** {$booking->room_count}x {$booking->room_type} ({$booking->guest_count} tamu)\n"
@@ -308,7 +308,7 @@ class ChatController extends Controller
             Message::create([
                 'conversation_id' => $conversation->id,
                 'role' => 'user',
-                'content' => "📄 [Mengunggah Dokumen PDF: {$fileName}]",
+                'content' => "[Mengunggah Dokumen PDF: {$fileName}]",
             ]);
         }
 

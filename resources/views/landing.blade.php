@@ -27,18 +27,19 @@
             </a>
 
             <!-- Nav Links -->
-            <nav class="hidden md:flex items-center gap-7 text-xs font-semibold text-stone-700">
-                <a href="#fitur" class="hover:text-[#571724] transition">Fitur Unggulan</a>
-                <a href="#kamar" class="hover:text-[#571724] transition">Koleksi Kamar</a>
-                <a href="#fasilitas" class="hover:text-[#571724] transition">Fasilitas & Dining</a>
-                <a href="#integrasi" class="hover:text-[#571724] transition">Integrasi PMS</a>
+            <nav id="landing-navigation" class="hidden md:flex items-center gap-7 text-xs font-semibold text-stone-700">
+                <a href="#fitur" data-section-link="fitur" class="hover:text-[#571724] transition">Fitur Unggulan</a>
+                <a href="#kamar" data-section-link="kamar" class="hover:text-[#571724] transition">Koleksi Kamar</a>
+                <a href="#fasilitas" data-section-link="fasilitas" class="hover:text-[#571724] transition">Fasilitas & Dining</a>
+                <a href="#integrasi" data-section-link="integrasi" class="hover:text-[#571724] transition">Integrasi PMS</a>
             </nav>
 
             <!-- Action Buttons -->
             <div class="flex items-center gap-2 sm:gap-3">
                 @auth
                     <a href="{{ route('profile') }}" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#571724] bg-[#F7EFE2] border border-[#DFCFA8] hover:bg-[#EFE3CF] transition">
-                        <span>👤 {{ Str::limit(Auth::user()->name, 14) }}</span>
+                        <x-icon name="user" class="h-4 w-4" />
+                        <span>{{ Str::limit(Auth::user()->name, 14) }}</span>
                     </a>
                     @if (Auth::user()->isStaff())
                         <a href="{{ route('admin.dashboard') }}" class="hidden sm:inline-block px-3 py-2 rounded-xl text-xs font-semibold text-[#571724] border border-[#DFCFA8] hover:bg-[#F3EAD7] transition">
@@ -75,7 +76,7 @@
             <!-- Left Hero Text -->
             <div class="lg:col-span-7 space-y-6">
                 <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F5EAD4] border border-[#DFCFA8] text-[#571724] text-xs font-bold tracking-wide">
-                    <span class="text-amber-700">✦</span>
+                    <x-icon name="sparkles" class="h-4 w-4 text-amber-700" />
                     <span>AI HOTEL CONCIERGE & CS AGENT GENERASI TERBARU</span>
                 </div>
 
@@ -91,7 +92,8 @@
                 <!-- CTA Button Row -->
                 <div class="flex flex-wrap items-center gap-4 pt-2">
                     <a href="{{ route('chat') }}" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#571724] text-white hover:bg-[#430F1A] font-semibold text-sm shadow-lg hover:shadow-xl transition active:scale-95">
-                        <span>💬 Buka Percakapan Tamu</span>
+                        <x-icon name="chat" class="h-4 w-4" />
+                        <span>Buka Percakapan Tamu</span>
                         <span class="text-amber-300">→</span>
                     </a>
                     <a href="#fitur" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-[#FAF5E8] border border-[#DFCFA8] hover:bg-[#F2E8D3] font-semibold text-sm text-[#4A1521] transition">
@@ -149,7 +151,7 @@
                             </div>
                             <div class="bg-[#FAF5E8] border border-[#E8DFC9] rounded-2xl rounded-tl-xs p-3.5 space-y-2 text-stone-700 shadow-2xs">
                                 <div class="flex items-center justify-between text-[10px] font-bold text-[#571724]">
-                                    <span>🧹 TIKET HOUSEKEEPING #HK-9821</span>
+                                    <span class="inline-flex items-center gap-1"><x-icon name="broom" class="h-3.5 w-3.5" /> TIKET HOUSEKEEPING #HK-9821</span>
                                     <span class="text-emerald-700 font-semibold">Terkirim ke Staff</span>
                                 </div>
                                 <p class="text-[11px] leading-relaxed">
@@ -170,10 +172,10 @@
                             </div>
                             <div class="bg-[#FAF5E8] border border-[#E8DFC9] rounded-2xl rounded-tl-xs p-3.5 space-y-2 text-stone-700 shadow-2xs">
                                 <div class="text-[10px] font-bold text-amber-800 flex items-center gap-1">
-                                    <span>✨ PROACTIVE UPSELLING</span>
+                                    <span class="inline-flex items-center gap-1"><x-icon name="sparkles" class="h-3.5 w-3.5" /> PROACTIVE UPSELLING</span>
                                 </div>
                                 <p class="text-[11px] leading-relaxed">
-                                    Selamat ulang tahun untuk istri Anda! 🎉 Kami memiliki <strong>Paket Dekorasi Mawar Romantis & Artisanal Cake</strong> (Rp350.000) atau <strong>Upgrade Executive Club Suite (Diskon 30%)</strong>. Mau kami siapkan kejutan ini?
+                                    Selamat ulang tahun untuk istri Anda! Kami memiliki <strong>Paket Dekorasi Mawar Romantis & Artisanal Cake</strong> (Rp350.000) atau <strong>Upgrade Executive Club Suite (Diskon 30%)</strong>. Mau kami siapkan kejutan ini?
                                 </p>
                             </div>
                         </div>
@@ -208,7 +210,7 @@
                 <!-- Feature 1 -->
                 <div class="bg-[#FAF5E8] border border-[#E5DAC4] rounded-3xl p-6 shadow-xs space-y-3 hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-2xl bg-[#571724] text-amber-200 flex items-center justify-center font-bold text-xl">
-                        🛎️
+                        <x-icon name="bell" class="h-6 w-6" />
                     </div>
                     <h3 class="font-serif font-bold text-lg text-[#3B121C]">Permintaan Fasilitas Instan</h3>
                     <p class="text-xs text-stone-600 leading-relaxed">
@@ -219,7 +221,7 @@
                 <!-- Feature 2 -->
                 <div class="bg-[#FAF5E8] border border-[#E5DAC4] rounded-3xl p-6 shadow-xs space-y-3 hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-2xl bg-[#571724] text-amber-200 flex items-center justify-center font-bold text-xl">
-                        🍽️
+                        <x-icon name="utensils" class="h-6 w-6" />
                     </div>
                     <h3 class="font-serif font-bold text-lg text-[#3B121C]">Pemesanan F&B & Spa (Folio Billing)</h3>
                     <p class="text-xs text-stone-600 leading-relaxed">
@@ -230,7 +232,7 @@
                 <!-- Feature 3 -->
                 <div class="bg-[#FAF5E8] border border-[#E5DAC4] rounded-3xl p-6 shadow-xs space-y-3 hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-2xl bg-[#571724] text-amber-200 flex items-center justify-center font-bold text-xl">
-                        🎭
+                        <x-icon name="theater" class="h-6 w-6" />
                     </div>
                     <h3 class="font-serif font-bold text-lg text-[#3B121C]">Adaptasi Gaya Bahasa (Persona)</h3>
                     <p class="text-xs text-stone-600 leading-relaxed">
@@ -241,7 +243,7 @@
                 <!-- Feature 4 -->
                 <div class="bg-[#FAF5E8] border border-[#E5DAC4] rounded-3xl p-6 shadow-xs space-y-3 hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-2xl bg-[#571724] text-amber-200 flex items-center justify-center font-bold text-xl">
-                        🚨
+                        <x-icon name="alert" class="h-6 w-6" />
                     </div>
                     <h3 class="font-serif font-bold text-lg text-[#3B121C]">Deteksi Emosi & Komplain Darurat</h3>
                     <p class="text-xs text-stone-600 leading-relaxed">
@@ -252,7 +254,7 @@
                 <!-- Feature 5 -->
                 <div class="bg-[#FAF5E8] border border-[#E5DAC4] rounded-3xl p-6 shadow-xs space-y-3 hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-2xl bg-[#571724] text-amber-200 flex items-center justify-center font-bold text-xl">
-                        💎
+                        <x-icon name="gem" class="h-6 w-6" />
                     </div>
                     <h3 class="font-serif font-bold text-lg text-[#3B121C]">Proactive Upselling</h3>
                     <p class="text-xs text-stone-600 leading-relaxed">
@@ -263,7 +265,7 @@
                 <!-- Feature 6 -->
                 <div class="bg-[#FAF5E8] border border-[#E5DAC4] rounded-3xl p-6 shadow-xs space-y-3 hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-2xl bg-[#571724] text-amber-200 flex items-center justify-center font-bold text-xl">
-                        📑
+                        <x-icon name="file" class="h-6 w-6" />
                     </div>
                     <h3 class="font-serif font-bold text-lg text-[#3B121C]">Form Booking & Upload PDF</h3>
                     <p class="text-xs text-stone-600 leading-relaxed">
@@ -333,30 +335,203 @@
         </div>
     </section>
 
+    <section id="fasilitas" class="scroll-mt-24 py-16 bg-[#F6F0E2] border-y border-[#E8DEC7] px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto space-y-10">
+            <div class="max-w-3xl mx-auto text-center space-y-3">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#7C2436]">PENGALAMAN TAMU</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#3B121C]">Fasilitas & Dining</h2>
+                <p class="text-sm text-stone-600">Layanan pilihan Aegora dirancang untuk menemani setiap momen menginap, dari santap istimewa hingga perjalanan yang nyaman.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <article class="bg-[#FBF8F1] border border-[#E5DAC4] rounded-3xl p-6 shadow-xs">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#571724] text-amber-200 flex items-center justify-center"><x-icon name="utensils" class="h-6 w-6" /></div>
+                        <div class="space-y-2">
+                            <h3 class="font-serif text-xl font-bold text-[#3B121C]">The Verandah Restaurant</h3>
+                            <p class="text-xs text-stone-600 leading-relaxed">Fine dining kontemporer dengan cita rasa Nusantara dan bahan musiman pilihan. Menu unggulan: Grilled Barramundi sambal matah (Rp285.000) dan Wagyu Tenderloin (Rp485.000).</p>
+                            <p class="text-xs font-semibold text-[#571724]">Sarapan 06.00–10.30 · A la carte 12.00–22.30</p>
+                        </div>
+                    </div>
+                    <a href="{{ route('chat') }}" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#571724] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#430F1A]"><x-icon name="chat" class="h-4 w-4" /> Pesan meja / dining via Concierge</a>
+                </article>
+
+                <article class="bg-[#FBF8F1] border border-[#E5DAC4] rounded-3xl p-6 shadow-xs">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#571724] text-amber-200 flex items-center justify-center"><x-icon name="spa" class="h-6 w-6" /></div>
+                        <div class="space-y-2">
+                            <h3 class="font-serif text-xl font-bold text-[#3B121C]">Aegora Spa & Wellness</h3>
+                            <p class="text-xs text-stone-600 leading-relaxed">Ritual relaksasi dengan minyak esensial pilihan dan terapis berpengalaman. Balinese signature massage 60 menit (Rp650.000) atau aromatherapy couple 90 menit (Rp1.450.000/pasangan).</p>
+                            <p class="text-xs font-semibold text-[#571724]">Setiap hari 09.00–22.00 · Reservasi disarankan</p>
+                        </div>
+                    </div>
+                    <a href="{{ route('chat') }}" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#571724] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#430F1A]"><x-icon name="chat" class="h-4 w-4" /> Atur sesi spa via Concierge</a>
+                </article>
+
+                <article class="bg-[#FBF8F1] border border-[#E5DAC4] rounded-3xl p-6 shadow-xs">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#571724] text-amber-200 flex items-center justify-center"><x-icon name="waves" class="h-6 w-6" /></div>
+                        <div class="space-y-2">
+                            <h3 class="font-serif text-xl font-bold text-[#3B121C]">Infinity Pool & Lounge</h3>
+                            <p class="text-xs text-stone-600 leading-relaxed">Kolam renang infinity dengan panorama kota, daybed privat, handuk segar, serta pilihan minuman dan kudapan dari Pool Lounge.</p>
+                            <p class="text-xs font-semibold text-[#571724]">Kolam 06.00–21.00 · Pool Lounge 10.00–20.00</p>
+                        </div>
+                    </div>
+                    <a href="{{ route('chat') }}" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#571724] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#430F1A]"><x-icon name="chat" class="h-4 w-4" /> Reservasi daybed via Concierge</a>
+                </article>
+
+                <article class="bg-[#FBF8F1] border border-[#E5DAC4] rounded-3xl p-6 shadow-xs">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#571724] text-amber-200 flex items-center justify-center"><x-icon name="car" class="h-6 w-6" /></div>
+                        <div class="space-y-2">
+                            <h3 class="font-serif text-xl font-bold text-[#3B121C]">Private Airport Transfer</h3>
+                            <p class="text-xs text-stone-600 leading-relaxed">Penjemputan privat dengan sedan premium atau MPV, layanan meet-and-greet, dan pemantauan jadwal penerbangan. Sedan mulai Rp650.000 sekali jalan.</p>
+                            <p class="text-xs font-semibold text-[#571724]">Tersedia 24 jam · Pemesanan minimal 4 jam sebelumnya</p>
+                        </div>
+                    </div>
+                    <a href="{{ route('chat') }}" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#571724] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#430F1A]"><x-icon name="chat" class="h-4 w-4" /> Atur transfer via Concierge</a>
+                </article>
+            </div>
+            <p class="text-center text-[11px] text-stone-500">Pesanan yang dikonfirmasi Concierge dapat dicatat ke folio kamar sesuai kebijakan hotel dan konfirmasi tamu.</p>
+        </div>
+    </section>
+
+    <section id="integrasi" class="scroll-mt-24 py-16 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto space-y-10">
+            <div class="max-w-3xl mx-auto text-center space-y-3">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#7C2436]">OPERASI TERHUBUNG</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#3B121C]">Integrasi PMS yang Menjaga Layanan Tetap Sinkron</h2>
+                <p class="text-sm text-stone-600">Aegora Assist AI menjadi lapisan layanan percakapan yang dapat bertukar pembaruan dengan PMS melalui konektor hotel, API, dan antrean event yang terproteksi.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row items-stretch gap-3">
+                <div class="flex-1 rounded-2xl border border-[#E5DAC4] bg-[#FBF8F1] p-5 text-center">
+                    <x-icon name="chat" class="mx-auto h-7 w-7 text-[#571724]" />
+                    <h3 class="mt-2 font-bold text-sm text-[#3B121C]">Tamu & Concierge AI</h3>
+                    <p class="mt-1 text-[11px] text-stone-500">Permintaan bahasa alami, booking, dan konfirmasi layanan</p>
+                </div>
+                <div class="hidden lg:flex items-center text-[#9A7546]"><x-icon name="arrow-right" class="h-6 w-6" /></div>
+                <div class="flex-1 rounded-2xl border border-[#DFCFA8] bg-[#F5EAD4] p-5 text-center">
+                    <x-icon name="sparkles" class="mx-auto h-7 w-7 text-[#571724]" />
+                    <h3 class="mt-2 font-bold text-sm text-[#3B121C]">Aegora Integration Layer</h3>
+                    <p class="mt-1 text-[11px] text-stone-600">Validasi, pemetaan event, dan sinkronisasi status secara aman</p>
+                </div>
+                <div class="hidden lg:flex items-center text-[#9A7546]"><x-icon name="arrow-right" class="h-6 w-6" /></div>
+                <div class="flex-1 rounded-2xl border border-[#E5DAC4] bg-[#FBF8F1] p-5 text-center">
+                    <x-icon name="building" class="mx-auto h-7 w-7 text-[#571724]" />
+                    <h3 class="mt-2 font-bold text-sm text-[#3B121C]">PMS & Sistem Operasional</h3>
+                    <p class="mt-1 text-[11px] text-stone-500">Sumber data kamar, folio, housekeeping, dan eskalasi</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                @foreach ([
+                    ['icon' => 'bed', 'title' => 'Real-Time Room Availability Sync', 'detail' => 'Status kamar dan inventori diperbarui dari PMS sebelum ketersediaan ditampilkan.'],
+                    ['icon' => 'broom', 'title' => 'Automated Housekeeping & Maintenance Ticketing', 'detail' => 'Permintaan tamu menjadi tiket terarah dengan kamar, prioritas, dan status penanganan.'],
+                    ['icon' => 'file', 'title' => 'Seamless Folio Billing Integration', 'detail' => 'Pesanan F&B dan layanan dikirim sebagai item folio untuk verifikasi dan posting.'],
+                    ['icon' => 'alert', 'title' => 'Instant Duty Manager Escalation', 'detail' => 'Keluhan prioritas diteruskan ke kanal operasional untuk tindak lanjut staf.'],
+                ] as $workflow)
+                    <article class="rounded-2xl border border-[#E5DAC4] bg-[#FBF8F1] p-5">
+                        <x-icon :name="$workflow['icon']" class="h-6 w-6 text-[#8A6745]" />
+                        <h3 class="mt-3 font-bold text-sm text-[#3B121C]">{{ $workflow['title'] }}</h3>
+                        <p class="mt-2 text-[11px] leading-relaxed text-stone-600">{{ $workflow['detail'] }}</p>
+                    </article>
+                @endforeach
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+                <div class="lg:col-span-2 rounded-3xl bg-[#3B0A14] p-6 text-[#F8EBD0]">
+                    <div class="flex items-center gap-2">
+                        <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                        <span class="text-xs font-bold uppercase tracking-wider">Koneksi simulasi aktif</span>
+                    </div>
+                    <h3 class="mt-4 font-serif text-xl font-bold">Siap memantau event PMS</h3>
+                    <p class="mt-2 text-xs leading-relaxed text-amber-100/80">Visual ini menampilkan alur dan contoh aktivitas sinkronisasi. Status produksi mengikuti konektor dan kredensial PMS yang dikonfigurasi oleh hotel.</p>
+                    <div class="mt-5 flex flex-wrap gap-2 text-[10px]">
+                        <span class="rounded-full border border-amber-200/30 px-2.5 py-1">API Gateway · Online</span>
+                        <span class="rounded-full border border-amber-200/30 px-2.5 py-1">Event queue · Ready</span>
+                    </div>
+                </div>
+                <div class="lg:col-span-3 rounded-3xl border border-[#E5DAC4] bg-[#FBF8F1] p-6">
+                    <h3 class="font-serif font-bold text-lg text-[#3B121C]">Log Sinkronisasi (Simulasi)</h3>
+                    <div class="mt-4 space-y-3 font-mono text-[10px] sm:text-xs">
+                        <p class="flex flex-wrap gap-x-3"><span class="text-stone-400">14:32:08</span><span class="text-emerald-700">SYNC OK</span><span>room.inventory · 304 tersedia</span></p>
+                        <p class="flex flex-wrap gap-x-3"><span class="text-stone-400">14:32:11</span><span class="text-emerald-700">TICKET CREATED</span><span>housekeeping · HK-9821</span></p>
+                        <p class="flex flex-wrap gap-x-3"><span class="text-stone-400">14:32:16</span><span class="text-emerald-700">FOLIO QUEUED</span><span>in-room dining · kamar 201</span></p>
+                        <p class="flex flex-wrap gap-x-3"><span class="text-stone-400">14:32:21</span><span class="text-amber-700">ESCALATED</span><span>duty manager · prioritas tinggi</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="mt-auto bg-[#310A14] text-stone-300 py-12 px-4 sm:px-8 border-t border-[#4E1422]">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="flex items-center gap-3">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="space-y-3">
+                <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl overflow-hidden bg-[#571724] border border-amber-300/30">
                     <img src="{{ asset('images/aegora-logo.jpg') }}" alt="Aegora" class="w-full h-full object-cover">
                 </div>
                 <div>
                     <h4 class="font-serif font-bold text-white text-base">Aegora Assist</h4>
-                    <p class="text-[11px] text-stone-400">Platform AI Hospitality & Concierge Resmi PT Aegora</p>
+                    <p class="text-[11px] text-amber-200">Luxury AI Hospitality</p>
                 </div>
+                </div>
+                <p class="max-w-xs text-xs leading-relaxed text-stone-400">Keramahan hotel yang personal, didukung AI concierge untuk pengalaman menginap yang lebih lancar dan berkesan.</p>
             </div>
 
-            <div class="flex items-center gap-6 text-xs text-stone-300">
-                <a href="{{ route('chat') }}" class="hover:text-white transition">Live Concierge</a>
-                <a href="{{ route('login') }}" class="hover:text-white transition">Login Portal Staff</a>
-                <a href="https://wa.me/6281234567890" target="_blank" class="hover:text-white transition">WhatsApp Support</a>
+            <div>
+                <h5 class="mb-3 text-xs font-bold uppercase tracking-widest text-amber-200">Jelajahi</h5>
+                <nav class="space-y-2 text-xs">
+                    <a href="#fitur" class="block hover:text-white transition">Fitur Unggulan</a>
+                    <a href="#kamar" class="block hover:text-white transition">Koleksi Kamar</a>
+                    <a href="#fasilitas" class="block hover:text-white transition">Fasilitas & Dining</a>
+                    <a href="#integrasi" class="block hover:text-white transition">Integrasi PMS</a>
+                </nav>
             </div>
 
-            <p class="text-[11px] text-stone-400">
-                &copy; {{ date('Y') }} Aegora Hospitality Solutions. All rights reserved.
+            <div>
+                <h5 class="mb-3 text-xs font-bold uppercase tracking-widest text-amber-200">Layanan Tamu</h5>
+                <nav class="space-y-3 text-xs">
+                    <a href="{{ route('chat') }}" class="inline-flex items-center gap-2 hover:text-white transition"><x-icon name="chat" class="h-4 w-4 text-amber-200" /> Live Concierge</a>
+                    <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-white transition"><x-icon name="phone" class="h-4 w-4 text-amber-200" /> WhatsApp Support</a>
+                </nav>
+            </div>
+
+            <p class="text-[11px] leading-relaxed text-stone-400 lg:text-right">
+                &copy; {{ date('Y') }} Aegora Hospitality Solutions.<br>All rights reserved.
             </p>
         </div>
+        <div class="max-w-7xl mx-auto mt-8 border-t border-white/10 pt-5 text-[10px] text-stone-500">Layanan tamu Aegora Assist tersedia 24 jam sehari.</div>
     </footer>
 
+    <script>
+        const navLinks = Array.from(document.querySelectorAll('[data-section-link]'));
+        const sections = navLinks.map((link) => document.getElementById(link.dataset.sectionLink)).filter(Boolean);
+
+        function setActiveSection(id) {
+            navLinks.forEach((link) => {
+                const active = link.dataset.sectionLink === id;
+                link.classList.toggle('text-[#571724]', active);
+                link.classList.toggle('font-bold', active);
+                if (active) {
+                    link.setAttribute('aria-current', 'location');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+        }
+
+        navLinks.forEach((link) => link.addEventListener('click', () => setActiveSection(link.dataset.sectionLink)));
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+                if (visible) setActiveSection(visible.target.id);
+            }, { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.25, 0.5] });
+            sections.forEach((section) => observer.observe(section));
+        }
+        if (window.location.hash) setActiveSection(window.location.hash.slice(1));
+    </script>
 </body>
 </html>

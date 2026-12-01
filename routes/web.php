@@ -21,8 +21,13 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::middleware('auth')->group(function () {
     Route::get('/chat', [ChatController::class, 'index'])->name('chat');
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
-    Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::patch('/profile', [ProfileController::class, 'update']);
+    Route::post('/profile', [ProfileController::class, 'update']);
 });
+
+Route::get('/fasilitas-dining', fn () => redirect()->to(route('landing') . '#fasilitas'))->name('facilities');
+Route::get('/integrasi-pms', fn () => redirect()->to(route('landing') . '#integrasi'))->name('pms');
 
 // 4. Hotel Operations & Management Dashboard (Staff & Admin Only)
 Route::middleware('auth')->prefix('admin')->group(function () {

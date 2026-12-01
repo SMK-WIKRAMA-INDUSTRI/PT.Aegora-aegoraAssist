@@ -306,8 +306,8 @@ class NetraChatService
                 ]);
 
                 $content = $locale === 'en'
-                    ? "🚨 **URGENT EMERGENCY ALERT (`{$code}`)**\n\nPlease stay calm and prioritize your safety. I have immediately alerted our **24/7 Duty Manager, Security & Medical Response Team**.\n\n• **Hotel Emergency Line (In-Room Phone):** Dial **9** or **0** immediately\n• **24/7 Direct Line:** **+62 21 5099 8800** / WhatsApp **+62 812-3456-7890**\n• **National Emergency:** **112**\n\nOur response team is on the way right now."
-                    : "🚨 **PERINGATAN DARURAT PRIORITAS TINGGI (`{$code}`)**\n\nMohon tetap tenang dan utamakan keselamatan Anda. Saya telah segera mengirimkan notifikasi darurat ke **Duty Manager, Tim Keamanan & Klinik 24 Jam** Aegora Hotel.\n\n• **Saluran Darurat Telepon Kamar:** Tekan **9** atau **0** sekarang juga\n• **Telepon Hotel 24 Jam:** **(021) 5099-8800** / WhatsApp **+62 812-3456-7890**\n• **Layanan Darurat Nasional:** **112**\n\nTim kami sedang bergerak menuju lokasi Anda segera.";
+                    ? "**URGENT EMERGENCY ALERT (`{$code}`)**\n\nPlease stay calm and prioritize your safety. I have immediately alerted our **24/7 Duty Manager, Security & Medical Response Team**.\n\n• **Hotel Emergency Line (In-Room Phone):** Dial **9** or **0** immediately\n• **24/7 Direct Line:** **+62 21 5099 8800** / WhatsApp **+62 812-3456-7890**\n• **National Emergency:** **112**\n\nOur response team is on the way right now."
+                    : "**PERINGATAN DARURAT PRIORITAS TINGGI (`{$code}`)**\n\nMohon tetap tenang dan utamakan keselamatan Anda. Saya telah segera mengirimkan notifikasi darurat ke **Duty Manager, Tim Keamanan & Klinik 24 Jam** Aegora Hotel.\n\n• **Saluran Darurat Telepon Kamar:** Tekan **9** atau **0** sekarang juga\n• **Telepon Hotel 24 Jam:** **(021) 5099-8800** / WhatsApp **+62 812-3456-7890**\n• **Layanan Darurat Nasional:** **112**\n\nTim kami sedang bergerak menuju lokasi Anda segera.";
 
                 return [
                     'content' => $content,
@@ -548,35 +548,35 @@ class NetraChatService
         }
 
         if ($locale === 'en') {
-            $content = "✅ **Verified Reservation & Folio Summary**\n\n"
+            $content = "**Verified Reservation & Folio Summary**\n\n"
                 . "• **Booking Code:** `{$booking->booking_code}`\n"
                 . "• **Guest Name:** {$booking->guest_name}\n"
                 . "• **Room:** {$bill['room_count']}x {$booking->room_type} ({$roomNumText})\n"
                 . "• **Stay Dates:** {$booking->check_in_date->format('d M Y')} – {$booking->check_out_date->format('d M Y')} ({$bill['nights']} night(s))\n"
                 . "• **Status:** " . strtoupper(str_replace('_', ' ', $booking->status)) . "\n\n"
-                . "💳 **Itemized Billing / Folio:**\n"
+                . "**Itemized Billing / Folio:**\n"
                 . "• Room Charges ({$bill['nights']} night(s) × " . $fmt($bill['price_per_night']) . "): **" . $fmt($bill['subtotal']) . "**\n"
                 . "• Tax & Service (21%): **" . $fmt($bill['tax']) . "**\n"
                 . ($bill['extra_charges'] > 0 ? "• In-Room Dining / Spa Folio: **" . $fmt($bill['extra_charges']) . "**\n{$extraOrdersText}" : "• Additional Services: **IDR 0**\n")
                 . "• Refundable Security Deposit: **" . $fmt($bill['deposit']) . "** *(returned at check-out)*\n"
                 . "• **Total Bill:** **" . $fmt($bill['grand_total']) . "**\n"
                 . "• **Payment Status:** {$payLabel}\n\n"
-                . "🗝️ **Check-in & Check-out Guide:** Check-in starts at **14:00 WIB** (please bring valid ID/Passport). Check-out is by **12:00 WIB** at the Level 1 Front Desk — simply return your room key for a quick 3–5 minute room check and settlement.";
+                . "**Check-in & Check-out Guide:** Check-in starts at **14:00 WIB** (please bring valid ID/Passport). Check-out is by **12:00 WIB** at the Level 1 Front Desk — simply return your room key for a quick 3–5 minute room check and settlement.";
         } else {
-            $content = "✅ **Detail Reservasi & Rincian Tagihan Terverifikasi**\n\n"
+            $content = "**Detail Reservasi & Rincian Tagihan Terverifikasi**\n\n"
                 . "• **Kode Booking:** `{$booking->booking_code}`\n"
                 . "• **Nama Tamu:** {$booking->guest_name}\n"
                 . "• **Kamar:** {$bill['room_count']}x {$booking->room_type} ({$roomNumText})\n"
                 . "• **Periode Menginap:** {$booking->check_in_date->format('d M Y')} s/d {$booking->check_out_date->format('d M Y')} ({$bill['nights']} malam)\n"
                 . "• **Status Reservasi:** " . strtoupper(str_replace('_', ' ', $booking->status)) . "\n\n"
-                . "💳 **Rincian Tagihan (Folio):**\n"
+                . "**Rincian Tagihan (Folio):**\n"
                 . "• Biaya Kamar ({$bill['nights']} malam × " . $fmt($bill['price_per_night']) . "): **" . $fmt($bill['subtotal']) . "**\n"
                 . "• Pajak & Layanan (21%): **" . $fmt($bill['tax']) . "**\n"
                 . ($bill['extra_charges'] > 0 ? "• Layanan Tambahan (F&B / Spa): **" . $fmt($bill['extra_charges']) . "**\n{$extraOrdersText}" : "• Layanan Tambahan: **IDR 0**\n")
                 . "• Deposit Keamanan: **" . $fmt($bill['deposit']) . "** *(dikembalikan penuh saat check-out)*\n"
                 . "• **Total Tagihan:** **" . $fmt($bill['grand_total']) . "**\n"
                 . "• **Status Pembayaran:** {$payLabel}\n\n"
-                . "🗝️ **Panduan Check-in & Check-out:** Check-in mulai pukul **14.00 WIB** (mohon bawa KTP/Paspor asli). Untuk check-out maksimal pukul **12.00 WIB**, Bapak/Ibu cukup menyerahkan kartu kunci di Resepsionis Lantai 1 untuk pemeriksaan singkat kamar (3–5 menit) dan pelunasan. Ada lagi yang bisa saya bantu?";
+                . "**Panduan Check-in & Check-out:** Check-in mulai pukul **14.00 WIB** (mohon bawa KTP/Paspor asli). Untuk check-out maksimal pukul **12.00 WIB**, Bapak/Ibu cukup menyerahkan kartu kunci di Resepsionis Lantai 1 untuk pemeriksaan singkat kamar (3–5 menit) dan pelunasan. Ada lagi yang bisa saya bantu?";
         }
 
         return [
@@ -629,17 +629,17 @@ class NetraChatService
             ]);
 
             if ($locale === 'en') {
-                $content = "⚠️ **Immediate Escalation Notice & Sincere Apology**\n\n"
+                $content = "**Immediate Escalation Notice & Sincere Apology**\n\n"
                     . "I am deeply sorry to hear about the inconvenience you are experiencing. This is certainly not the standard of service we strive to deliver at Aegora.\n\n"
-                    . "🚨 **Action Taken:**\n"
+                    . "**Action Taken:**\n"
                     . "• **Ticket Code:** `{$escalationCode}` (High Priority)\n"
                     . "• **Location:** Room **{$roomNumber}**\n"
                     . "• **Status:** Dispatched directly to our **Duty Manager & Front Office Team**.\n\n"
                     . "Our senior management team has received the summary of your concern and is dispatching engineering/staff to your room right away. You do not need to repeat your story. If you need to speak immediately, please lift your telephone and press **0**.";
             } else {
-                $content = "⚠️ **Permohonan Maaf & Eskalasi Darurat Tim Manajemen**\n\n"
+                $content = "**Permohonan Maaf & Eskalasi Darurat Tim Manajemen**\n\n"
                     . "Kami sangat memohon maaf atas ketidaknyamanan yang Bapak/Ibu alami. Situasi ini sama sekali tidak mencerminkan standar keramahan dan kenyamanan yang kami janjikan di Aegora.\n\n"
-                    . "🚨 **Tindakan Langsung:**\n"
+                    . "**Tindakan Langsung:**\n"
                     . "• **Kode Tiket Eskalasi:** `{$escalationCode}` (Prioritas Kritis)\n"
                     . "• **Lokasi:** Kamar **{$roomNumber}**\n"
                     . "• **Status:** Diteruskan otomatis ke layar **Duty Manager & Tim Front Office**.\n\n"
@@ -685,19 +685,19 @@ class NetraChatService
             ]);
 
             if ($locale === 'en') {
-                $content = "🧹 **Housekeeping Request Dispatched!**\n\n"
+                $content = "**Housekeeping Request Dispatched!**\n\n"
                     . "Your request has been instantly queued into our Housekeeping Department System:\n\n"
                     . "• **Ticket ID:** `{$ticketCode}`\n"
                     . "• **Target Destination:** Room **{$roomNumber}**\n"
                     . "• **Estimated Delivery:** **10 – 15 minutes**\n\n"
                     . "Our room attendant is preparing the requested amenities and will bring them directly to your door. Have a wonderful rest!";
             } else {
-                $content = "🧹 **Permintaan Housekeeping Berhasil Diteruskan!**\n\n"
+                $content = "**Permintaan Housekeeping Berhasil Diteruskan!**\n\n"
                     . "Permintaan fasilitas kamar Anda telah otomatis masuk ke sistem tim Housekeeping kami:\n\n"
                     . "• **Nomor Tiket:** `{$ticketCode}`\n"
                     . "• **Tujuan:** Kamar **{$roomNumber}**\n"
                     . "• **Estimasi Pengantaran:** **10 – 15 menit**\n\n"
-                    . "Petugas *room attendant* kami sedang menyiapkan barang yang Anda butuhkan dan akan segera mengantarkannya ke kamar Anda. Selamat beristirahat! 🌿";
+                    . "Petugas *room attendant* kami sedang menyiapkan barang yang Anda butuhkan dan akan segera mengantarkannya ke kamar Anda. Selamat beristirahat!";
             }
 
             return [
@@ -746,7 +746,7 @@ class NetraChatService
             $formattedPrice = 'IDR ' . number_format($estimatedPrice, 0, ',', '.');
 
             if ($locale === 'en') {
-                $content = ($isSpa ? "💆 **Spa Appointment Confirmed!**" : "🍽️ **In-Room Dining Order Received!**") . "\n\n"
+                $content = ($isSpa ? "**Spa Appointment Confirmed!**" : "**In-Room Dining Order Received!**") . "\n\n"
                     . "Your order has been recorded into our hotel management system:\n\n"
                     . "• **Order Code:** `{$orderCode}`\n"
                     . "• **Room Folio:** Room **{$roomNumber}**\n"
@@ -754,7 +754,7 @@ class NetraChatService
                     . "• **Billing Method:** **Directly charged to your Room Folio** (Pay upon check-out)\n\n"
                     . ($isSpa ? "Our wellness therapist is reserving your session slot." : "Our culinary kitchen team at The Verandah is preparing your fresh meal right away.");
             } else {
-                $content = ($isSpa ? "💆 **Reservasi Spa Berhasil Dicatat!**" : "🍽️ **Pesanan Restoran Kamar Diterima!**") . "\n\n"
+                $content = ($isSpa ? "**Reservasi Spa Berhasil Dicatat!**" : "**Pesanan Restoran Kamar Diterima!**") . "\n\n"
                     . "Pesanan Anda telah resmi tercatat di sistem kami:\n\n"
                     . "• **Kode Transaksi:** `{$orderCode}`\n"
                     . "• **Tujuan:** Kamar **{$roomNumber}**\n"
@@ -788,11 +788,11 @@ class NetraChatService
 
         if ($isBooking) {
             if ($locale === 'en') {
-                $content = "🛎️ **Hotel Room Reservation Request**\n\n"
+                $content = "**Hotel Room Reservation Request**\n\n"
                     . "We are delighted to assist with your stay! To ensure an effortless booking experience, please complete our **Reservation Form** below.\n\n"
                     . "Once submitted, your booking voucher is generated immediately, and our Hotel Reservations Team will contact you via WhatsApp for payment and special arrangement verification.";
             } else {
-                $content = "🛎️ **Formulir Pemesanan Kamar Aegora Hotel**\n\n"
+                $content = "**Formulir Pemesanan Kamar Aegora Hotel**\n\n"
                     . "Dengan senang hati kami siap melayani reservasi menginap Anda! Silakan isi **Formulir Reservasi Singkat** di bawah ini.\n\n"
                     . "Setelah diisi, voucher rincian booking Anda akan langsung terbit, dan Tim Reservasi Resmi kami akan langsung menghubungi nomor WhatsApp Anda untuk konfirmasi pembayaran dan kebutuhan khusus lainnya.";
             }
@@ -841,12 +841,12 @@ class NetraChatService
         // Proactive Upselling jika tamu menyebut ulang tahun / honeymoon
         if (str_contains($lower, 'ulang tahun') || str_contains($lower, 'birthday') || str_contains($lower, 'honeymoon') || str_contains($lower, 'bulan madu') || str_contains($lower, 'anniversary') || str_contains($lower, 'merayakan')) {
             $content = ($locale === 'en')
-                ? "🎉 **Special Celebration detected! Happy Anniversary / Birthday!** 🥂\n\n"
+                ? "**Special Celebration detected! Happy Anniversary / Birthday!**\n\n"
                 . "To make your celebration unforgettable, we have an exclusive offer:\n"
                 . "• **Romantic Room Setup & Artisanal Cake:** Only IDR 350,000++ (Includes fresh rose petals and custom message).\n"
                 . "• **Special Suite Upgrade:** Ask our team about upgrading to our **Executive Club Suite** with complimentary Evening Cocktails on Level 21.\n\n"
                 . "Would you like me to note this special decoration setup for your stay?"
-                : "Wah, selamat merayakan momen spesialnya ya Bapak/Ibu! 🎉🥂\n\n"
+                : "Wah, selamat merayakan momen spesialnya ya Bapak/Ibu!\n\n"
                 . "Agar perayaan di Aegora Hotel semakin berkesan, kami punya pilihan menarik yang bisa kami bantu siapkan:\n"
                 . "• **Paket Dekorasi Romantis & Cake Artisanal:** IDR 350.000++ (taburan kelopak mawar segar, lilin aromatik, dan kue cokelat artisanal).\n"
                 . "• **Upgrade Executive Club Suite:** Nikmati ruang tamu terpisah dan akses Club Lounge Lantai 21.\n\n"
@@ -983,11 +983,11 @@ class NetraChatService
             $poolLoc = $poolInfo?->location ?? ($locale === 'en' ? 'Level 3 South Deck' : 'Lantai 3 Deck Selatan');
 
             if ($locale === 'en') {
-                $content = ($isFollowUp ? '' : "Welcome to Aegora Hotel! 🌿\n\n")
+                $content = ($isFollowUp ? '' : "Welcome to Aegora Hotel!\n\n")
                     . ($restInfo ? "**{$restInfo->title}:** " . $restInfo->getLocalizedContent('en') . "\n\n" : "Breakfast is served daily at **The Verandah Restaurant** from **06:30 – 10:30 WIB**.\n\n")
                     . ($poolInfo ? "**{$poolInfo->title}:** " . $poolInfo->getLocalizedContent('en') : "Our **Outdoor Infinity Pool** on Level 3 is open daily from 07:00 – 20:00 WIB.");
             } else {
-                $content = ($isFollowUp ? '' : "Halo, selamat datang di Aegora Hotel! 🌿\n\n")
+                $content = ($isFollowUp ? '' : "Halo, selamat datang di Aegora Hotel!\n\n")
                     . ($restInfo ? "**{$restInfo->title}** ({$restInfo->location}): " . $restInfo->getLocalizedContent('id') . "\n\n" : "Sarapan di **The Verandah Restaurant** tersedia setiap hari pukul **06.30 – 10.30 WIB**.\n\n")
                     . ($poolInfo ? "**{$poolInfo->title}** ({$poolLoc}, {$poolHours}): " . $poolInfo->getLocalizedContent('id') : "Untuk rekreasi air, **Outdoor Infinity Pool di Lantai 3** buka setiap hari pukul 07.00 – 20.00 WIB.")
                     . "\n\nAda fasilitas lain yang ingin Bapak/Ibu ketahui?";
@@ -1043,7 +1043,7 @@ class NetraChatService
 
         // 8. Default Warm Hospitality Greeting / Guidance
         if ($locale === 'en') {
-            $content = ($isFollowUp ? '' : "Hello, warm greetings from Aegora Hotel! I'm **Aegora Assist**, your virtual concierge. 🌿\n\n")
+            $content = ($isFollowUp ? '' : "Hello, warm greetings from Aegora Hotel! I'm **Aegora Assist**, your virtual concierge.\n\n")
                 . "I'd be delighted to help you with:\n"
                 . "• **Rooms & Reservations:** Room options, availability, rates & instant booking\n"
                 . "• **Hotel Facilities & Policies:** Dining hours, Infinity Pool, Spa, Gym, Wi-Fi & shuttle\n"
@@ -1051,7 +1051,7 @@ class NetraChatService
                 . "• **In-Room Services:** Instant housekeeping amenities or room dining orders\n\n"
                 . "How may I make your stay more comfortable today?";
         } else {
-            $content = ($isFollowUp ? '' : "Halo, salam hangat dari Aegora Hotel! Saya **Aegora Assist**, asisten virtual Front Office yang siap menemani Bapak/Ibu. 🌿\n\n")
+            $content = ($isFollowUp ? '' : "Halo, salam hangat dari Aegora Hotel! Saya **Aegora Assist**, asisten virtual Front Office yang siap menemani Bapak/Ibu.\n\n")
                 . "Ada yang bisa saya bantu hari ini? Saya siap melayani:\n"
                 . "• **Pilihan Kamar & Reservasi:** Cek tipe kamar, tarif resmi, hingga pemesanan langsung\n"
                 . "• **Informasi Hotel:** Jadwal sarapan, kolam renang, spa, gym, shuttle, & kebijakan hotel\n"

@@ -35,6 +35,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let isProcessing = false;
     let hasUserMessaged = false;
+    const iconMarkup = {
+        broom: '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 21 9-9m-6 2 4 4M14 4l6 6-6 6-6-6 6-6Z"/><path d="m17 1 6 6"/></svg>',
+        bell: '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>',
+        utensils: '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a4 4 0 0 0 4 4h1M7 2v20M11 2v6a4 4 0 0 1-4 4M17 2v20M17 2c3 2 4 5 4 9h-4"/></svg>',
+        sparkles: '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/></svg>',
+        book: '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>',
+        clock: '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+        volume: '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>'
+    };
 
     // Bilingual Dictionaries
     const i18n = {
@@ -62,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
             modal_send_btn: 'Kirim →',
             error_network: 'Mohon maaf, saat ini sistem concierge sedang mengalami kendala jaringan. Silakan hubungi langsung Front Desk di **ext. 0** atau coba beberapa saat lagi.',
             confirm_new_chat: 'Mulai sesi percakapan baru?',
-            feedback_thank_you: '✓ Terima kasih atas masukannya!',
+            feedback_thank_you: 'Terima kasih atas masukannya!',
             feedback_helpful: 'Apakah informasi ini membantu Anda?',
             cards: {
                 room: {
@@ -87,10 +96,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             },
             quickReplies: [
-                { icon: '🧹', text: 'Minta 2 handuk ke kamar 304', prompt: 'Minta tambahan 2 handuk dan sikat gigi ke kamar 304' },
-                { icon: '🛎️', text: 'Pesan Kamar Hotel', prompt: 'Saya ingin pesan kamar hotel sekarang' },
-                { icon: '🍽️', text: 'Pesan Nasi Goreng ke kamar', prompt: 'Pesan 1 Nasi Goreng dan Es Teh ke kamar 201' },
-                { icon: '🎉', text: 'Rencana Honeymoon / Ulang Tahun', prompt: 'Saya menginap besok untuk merayakan ulang tahun istri saya' }
+                { icon: 'broom', text: 'Minta 2 handuk ke kamar 304', prompt: 'Minta tambahan 2 handuk dan sikat gigi ke kamar 304' },
+                { icon: 'bell', text: 'Pesan Kamar Hotel', prompt: 'Saya ingin pesan kamar hotel sekarang' },
+                { icon: 'utensils', text: 'Pesan Nasi Goreng ke kamar', prompt: 'Pesan 1 Nasi Goreng dan Es Teh ke kamar 201' },
+                { icon: 'sparkles', text: 'Rencana Honeymoon / Ulang Tahun', prompt: 'Saya menginap besok untuk merayakan ulang tahun istri saya' }
             ]
         },
         en: {
@@ -117,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
             modal_send_btn: 'Send →',
             error_network: 'We apologize, but our concierge service is experiencing a temporary network delay. Please dial **ext. 0** directly for the Front Desk or try again in a moment.',
             confirm_new_chat: 'Start a new conversation session?',
-            feedback_thank_you: '✓ Thank you for your feedback!',
+            feedback_thank_you: 'Thank you for your feedback!',
             feedback_helpful: 'Was this information helpful?',
             cards: {
                 room: {
@@ -142,10 +151,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             },
             quickReplies: [
-                { icon: '🧹', text: 'Send towels to room 304', prompt: 'Please send 2 extra towels and toothbrushes to room 304' },
-                { icon: '🛎️', text: 'Book a Hotel Room', prompt: 'I want to book a hotel room now' },
-                { icon: '🍽️', text: 'Room service dining', prompt: 'Order 1 Fried Rice and Iced Tea to room 201' },
-                { icon: '🎉', text: 'Anniversary celebration', prompt: 'I am staying tomorrow to celebrate my wife birthday' }
+                { icon: 'broom', text: 'Send towels to room 304', prompt: 'Please send 2 extra towels and toothbrushes to room 304' },
+                { icon: 'bell', text: 'Book a Hotel Room', prompt: 'I want to book a hotel room now' },
+                { icon: 'utensils', text: 'Room service dining', prompt: 'Order 1 Fried Rice and Iced Tea to room 201' },
+                { icon: 'sparkles', text: 'Anniversary celebration', prompt: 'I am staying tomorrow to celebrate my wife birthday' }
             ]
         }
     };
@@ -199,7 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <button type="button" 
                         data-quick-prompt="${escapeHtml(q.prompt)}" 
                         class="quick-reply-btn shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF5E8] hover:bg-[#F0E6D2] active:scale-95 border border-[#DFCFA8] text-stone-700 font-medium transition shadow-2xs">
-                    <span>${q.icon}</span>
+                    <span class="text-amber-700">${iconMarkup[q.icon] || ''}</span>
                     <span>${escapeHtml(q.text)}</span>
                 </button>
             `).join('');
@@ -289,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="p-3.5 flex flex-wrap items-center gap-2 border-b border-[#EBE1CD] bg-[#F7F1E1]">
                         ${facility.tags.map(t => `
                             <span class="inline-flex items-center gap-1 text-[11px] font-medium text-[#4A1521] bg-[#EFE5D3] border border-[#DFCFA8] px-2.5 py-1 rounded-full">
-                                <span class="text-amber-700">✦</span>
+                                ${iconMarkup.sparkles}
                                 ${escapeHtml(t)}
                             </span>
                         `).join('')}
@@ -305,7 +314,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             if (act.primary) {
                                 return `
                                     <button type="button" data-action="${escapeHtml(act.action || '')}" class="facility-action-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#571724] hover:bg-[#46111C] text-white text-xs font-semibold shadow-xs transition active:scale-95">
-                                        <span>📖</span>
+                                        ${iconMarkup.book}
                                         <span>${escapeHtml(act.label)}</span>
                                     </button>
                                 `;
@@ -335,7 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 </h3>
                             </div>
                             <span class="self-start sm:self-end text-[11px] font-medium text-stone-200 bg-white/20 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/20">
-                                🕒 ${escapeHtml(facility.hours || '')}
+                                ${iconMarkup.clock} ${escapeHtml(facility.hours || '')}
                             </span>
                         </div>
                     </div>
@@ -385,7 +394,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="pt-2 flex items-center justify-between border-t border-[#F2EADB] text-[11px] text-stone-400">
                         <div class="flex items-center gap-2">
                             <button type="button" class="speak-msg-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#F5EFE2] hover:bg-[#EAE0CB] text-[#571724] font-semibold transition" data-speak-lang="${escapeHtml(data.detected_language || currentLang)}" title="Dengarkan dengan Suara AI Deepgram">
-                                <span>🔊</span>
+                                ${iconMarkup.volume}
                                 <span>${currentLang === 'en' ? 'Listen' : 'Dengarkan'}</span>
                             </button>
                             <span class="hidden sm:inline">${dict.feedback_helpful}</span>
@@ -511,7 +520,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             // Append User message for uploading
-            appendUserMessage(`📄 Mengunggah Dokumen PDF: ${file.name}`);
+            appendUserMessage(`Mengunggah dokumen PDF: ${file.name}`);
             loadingIndicator.classList.remove('hidden');
             scrollToBottom();
 
@@ -643,7 +652,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const voucherHtml = `
                         <div class="mt-2 bg-[#F6F0E0] border border-[#DECFA8] rounded-2xl p-4 space-y-2 shadow-xs">
                             <div class="flex items-center justify-between border-b border-[#E8DEC2] pb-2">
-                                <span class="font-bold text-xs text-[#571724]">🎟️ BUKTI RESERVASI KAMAR</span>
+                                <span class="font-bold text-xs text-[#571724]">${iconMarkup.bell} BUKTI RESERVASI KAMAR</span>
                                 <span class="font-mono text-xs font-bold text-[#571724] bg-[#EFE3CF] px-2 py-0.5 rounded">${d.booking_code}</span>
                             </div>
                             <div class="text-xs space-y-1 text-stone-700">
@@ -655,7 +664,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 ${d.cancellation_policy ? `<p class="text-[11px] text-stone-500"><strong>Pembatalan:</strong> ${escapeHtml(d.cancellation_policy)}</p>` : ''}
                             </div>
                             <div class="pt-2 text-[11px] text-emerald-800 font-semibold border-t border-[#E8DEC2]">
-                                ✓ Data telah diteruskan ke Tim Reservasi Hotel. Kami akan segera menghubungi WhatsApp Anda untuk konfirmasi pembayaran.
+                                Data telah diteruskan ke Tim Reservasi Hotel. Kami akan segera menghubungi WhatsApp Anda untuk konfirmasi pembayaran.
                             </div>
                         </div>
                     `;

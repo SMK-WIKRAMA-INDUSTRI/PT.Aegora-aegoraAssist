@@ -11,28 +11,28 @@
         <button type="button" 
                 data-quick-prompt="Bagaimana cara check-out ekspres tanpa antre di front desk?" 
                 class="quick-reply-btn shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF5E8] hover:bg-[#F0E6D2] active:scale-95 border border-[#DFCFA8] text-stone-700 font-medium transition shadow-2xs">
-            <span class="text-amber-700">🗝️</span>
+            <x-icon name="key" class="h-4 w-4 text-amber-700" />
             <span>Bagaimana cara check-out ekspres?</span>
         </button>
 
         <button type="button" 
                 data-quick-prompt="Berapa jadwal airport shuttle dari hotel ke bandara hari ini?" 
                 class="quick-reply-btn shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF5E8] hover:bg-[#F0E6D2] active:scale-95 border border-[#DFCFA8] text-stone-700 font-medium transition shadow-2xs">
-            <span class="text-indigo-700">🚐</span>
+            <x-icon name="car" class="h-4 w-4 text-indigo-700" />
             <span>Jadwal airport shuttle</span>
         </button>
 
         <button type="button" 
                 data-quick-prompt="Apa saja pilihan paket aromaterapi spa dan berapa tarifnya?" 
                 class="quick-reply-btn shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF5E8] hover:bg-[#F0E6D2] active:scale-95 border border-[#DFCFA8] text-stone-700 font-medium transition shadow-2xs">
-            <span class="text-amber-700">💆</span>
+            <x-icon name="spa" class="h-4 w-4 text-amber-700" />
             <span>Paket aromaterapi spa</span>
         </button>
 
         <button type="button" 
                 data-quick-prompt="Berapa nama jaringan dan password Wi-Fi hotel?" 
                 class="quick-reply-btn shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF5E8] hover:bg-[#F0E6D2] active:scale-95 border border-[#DFCFA8] text-stone-700 font-medium transition shadow-2xs">
-            <span class="text-blue-700">📶</span>
+            <x-icon name="wifi" class="h-4 w-4 text-blue-700" />
             <span>Password Wi-Fi hotel</span>
         </button>
     </div>

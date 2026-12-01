@@ -14,7 +14,8 @@
     <div class="flex items-center gap-2">
         @auth
             <a href="{{ route('profile') }}" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F5EAD4] text-[#571724] border border-[#DFCFA8] hover:bg-[#EFE3CF] transition shadow-2xs">
-                <span>📜 Riwayat Chat</span>
+                <x-icon name="book" class="h-3.5 w-3.5" />
+                <span>Riwayat Chat</span>
             </a>
         @endauth
         <div class="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F8E3D8] text-[#571724] border border-[#ECD1C3]">

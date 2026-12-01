@@ -27,7 +27,7 @@
 
             <div class="flex items-center gap-3">
                 <a href="{{ route('chat') }}" target="_blank" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F0E4D3] text-[#571724] border border-[#DFCFA8] hover:bg-[#EAE0CD] transition flex items-center gap-1.5">
-                    <span>👁️ Buka Chat Tamu</span>
+                    <x-icon name="chat" class="h-4 w-4" /> Buka Chat Tamu
                 </a>
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
@@ -44,7 +44,7 @@
         
         @if (session('success'))
             <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm rounded-2xl p-4 flex items-center justify-between shadow-xs">
-                <span>✓ {{ session('success') }}</span>
+                <span class="inline-flex items-center gap-1"><x-icon name="check" class="h-4 w-4" /> {{ session('success') }}</span>
             </div>
         @endif
 
@@ -61,16 +61,16 @@
             <div class="bg-[#F6EFE0] border-2 border-[#571724]/40 rounded-3xl p-5 shadow-sm space-y-3">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5DAC4] pb-2.5">
                     <div>
-                        <h3 class="font-serif font-bold text-base text-[#3B121C]">🎟️ Kredensial Akun Tamu Siap Dibagikan</h3>
+                        <h3 class="font-serif font-bold text-base text-[#3B121C]"><x-icon name="ticket" class="inline h-5 w-5 mr-1" /> Kredensial Akun Tamu Siap Dibagikan</h3>
                         <p class="text-[11px] text-stone-600">Berikan detail login ini kepada tamu agar langsung dapat masuk ke Aegora Assist</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <button type="button" onclick="copyGuestCredentials('{{ addslashes($cred['name']) }}', '{{ addslashes($cred['email']) }}', '{{ addslashes($cred['password']) }}')" class="px-3 py-1.5 rounded-xl bg-[#571724] text-white text-xs font-semibold hover:bg-[#430F1A] transition">
-                            📋 Salin Kredensial
+                            <x-icon name="copy" class="inline h-4 w-4 mr-1" /> Salin Kredensial
                         </button>
                         @if(!empty($cred['phone']))
                             <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $cred['phone']) }}?text={{ urlencode("Halo Bapak/Ibu {$cred['name']}, akun Aegora Assist Hotel Anda telah aktif.\nEmail: {$cred['email']}\nPassword: {$cred['password']}\nLogin di: " . route('login')) }}" target="_blank" class="px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition">
-                                💬 Kirim via WhatsApp
+                                <x-icon name="chat" class="inline h-4 w-4 mr-1" /> Kirim via WhatsApp
                             </a>
                         @endif
                     </div>
@@ -94,10 +94,10 @@
 
         <!-- Quick Jump Navigation -->
         <div class="flex flex-wrap items-center gap-2 text-xs">
-            <a href="#section-guest-register" class="px-3.5 py-2 rounded-xl bg-[#571724] text-white font-semibold hover:bg-[#46111C] transition shadow-2xs">➕ Registrasi Akun Tamu</a>
-            <a href="#section-persona-voice" class="px-3.5 py-2 rounded-xl bg-[#FBF8F1] border border-[#DFCFA8] text-[#571724] font-semibold hover:bg-[#F3EAD5] transition">🎙️ Suara Deepgram & Persona AI</a>
-            <a href="#section-bookings" class="px-3.5 py-2 rounded-xl bg-[#FBF8F1] border border-[#DFCFA8] text-[#571724] font-semibold hover:bg-[#F3EAD5] transition">🛎️ Reservasi & Booking</a>
-            <a href="#section-knowledge-base" class="px-3.5 py-2 rounded-xl bg-[#FBF8F1] border border-[#DFCFA8] text-[#571724] font-semibold hover:bg-[#F3EAD5] transition">🏨 Kelola Kamar & Info Hotel (PRD)</a>
+            <a href="#section-guest-register" class="px-3.5 py-2 rounded-xl bg-[#571724] text-white font-semibold hover:bg-[#46111C] transition shadow-2xs"><x-icon name="plus" class="inline h-4 w-4 mr-1" /> Registrasi Akun Tamu</a>
+            <a href="#section-persona-voice" class="px-3.5 py-2 rounded-xl bg-[#FBF8F1] border border-[#DFCFA8] text-[#571724] font-semibold hover:bg-[#F3EAD5] transition"><x-icon name="mic" class="inline h-4 w-4 mr-1" /> Suara Deepgram & Persona AI</a>
+            <a href="#section-bookings" class="px-3.5 py-2 rounded-xl bg-[#FBF8F1] border border-[#DFCFA8] text-[#571724] font-semibold hover:bg-[#F3EAD5] transition"><x-icon name="bell" class="inline h-4 w-4 mr-1" /> Reservasi & Booking</a>
+            <a href="#section-knowledge-base" class="px-3.5 py-2 rounded-xl bg-[#FBF8F1] border border-[#DFCFA8] text-[#571724] font-semibold hover:bg-[#F3EAD5] transition"><x-icon name="building" class="inline h-4 w-4 mr-1" /> Kelola Kamar & Info Hotel (PRD)</a>
         </div>
 
         <!-- Quick Operational Stats -->
@@ -132,7 +132,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EFE5D3] pb-4">
                 <div>
                     <h2 class="font-serif text-lg font-bold text-[#3B121C] flex items-center gap-2">
-                        <span>🎭</span>
+                        <x-icon name="theater" class="h-5 w-5" />
                         <span>Pengaturan Gaya Bahasa & Kepribadian AI Concierge</span>
                     </h2>
                     <p class="text-xs text-stone-500">Sesuaikan karakter AI agar ramah, sopan, berwibawa, dan menyesuaikan bahasa tamu</p>
@@ -154,7 +154,7 @@
                 <!-- Option 0: Hospitable Warm (Default Baru sesuai Revisi) -->
                 <label class="cursor-pointer border rounded-2xl p-4 transition-all {{ $currentPersona === 'hospitable_warm' ? 'bg-[#F4ECE0] border-[#571724] shadow-xs ring-2 ring-[#571724]/20' : 'bg-[#FAF5E8] border-[#E8DFC9] hover:bg-[#F4ECE0]' }}">
                     <div class="flex items-center justify-between">
-                        <span class="font-bold text-xs text-[#3B121C]">🌟 Admin Hotel Ramah & Berwibawa</span>
+                        <span class="font-bold text-xs text-[#3B121C]"><x-icon name="sparkles" class="inline h-4 w-4 mr-1" /> Admin Hotel Ramah & Berwibawa</span>
                         <input type="radio" name="persona" value="hospitable_warm" {{ $currentPersona === 'hospitable_warm' ? 'checked' : '' }} onchange="this.form.submit()" class="text-[#571724] focus:ring-0">
                     </div>
                     <p class="text-[11px] text-stone-500 mt-2 leading-relaxed">
@@ -165,7 +165,7 @@
                 <!-- Option 1: Bali Resort -->
                 <label class="cursor-pointer border rounded-2xl p-4 transition-all {{ $currentPersona === 'bali_resort' ? 'bg-[#F4ECE0] border-[#571724] shadow-xs ring-2 ring-[#571724]/20' : 'bg-[#FAF5E8] border-[#E8DFC9] hover:bg-[#F4ECE0]' }}">
                     <div class="flex items-center justify-between">
-                        <span class="font-bold text-xs text-[#3B121C]">🌴 Bali Resort & Boutique</span>
+                        <span class="font-bold text-xs text-[#3B121C]"><x-icon name="spa" class="inline h-4 w-4 mr-1" /> Bali Resort & Boutique</span>
                         <input type="radio" name="persona" value="bali_resort" {{ $currentPersona === 'bali_resort' ? 'checked' : '' }} onchange="this.form.submit()" class="text-[#571724] focus:ring-0">
                     </div>
                     <p class="text-[11px] text-stone-500 mt-2 leading-relaxed">
@@ -176,7 +176,7 @@
                 <!-- Option 2: Jakarta Business -->
                 <label class="cursor-pointer border rounded-2xl p-4 transition-all {{ $currentPersona === 'jakarta_business' ? 'bg-[#F4ECE0] border-[#571724] shadow-xs ring-2 ring-[#571724]/20' : 'bg-[#FAF5E8] border-[#E8DFC9] hover:bg-[#F4ECE0]' }}">
                     <div class="flex items-center justify-between">
-                        <span class="font-bold text-xs text-[#3B121C]">🏢 Jakarta Luxury Business</span>
+                        <span class="font-bold text-xs text-[#3B121C]"><x-icon name="building" class="inline h-4 w-4 mr-1" /> Jakarta Luxury Business</span>
                         <input type="radio" name="persona" value="jakarta_business" {{ $currentPersona === 'jakarta_business' ? 'checked' : '' }} onchange="this.form.submit()" class="text-[#571724] focus:ring-0">
                     </div>
                     <p class="text-[11px] text-stone-500 mt-2 leading-relaxed">
@@ -187,7 +187,7 @@
                 <!-- Option 3: Luxury Heritage -->
                 <label class="cursor-pointer border rounded-2xl p-4 transition-all {{ $currentPersona === 'luxury_heritage' ? 'bg-[#F4ECE0] border-[#571724] shadow-xs ring-2 ring-[#571724]/20' : 'bg-[#FAF5E8] border-[#E8DFC9] hover:bg-[#F4ECE0]' }}">
                     <div class="flex items-center justify-between">
-                        <span class="font-bold text-xs text-[#3B121C]">👑 Heritage & High-End Royal</span>
+                        <span class="font-bold text-xs text-[#3B121C]"><x-icon name="crown" class="inline h-4 w-4 mr-1" /> Heritage & High-End Royal</span>
                         <input type="radio" name="persona" value="luxury_heritage" {{ $currentPersona === 'luxury_heritage' ? 'checked' : '' }} onchange="this.form.submit()" class="text-[#571724] focus:ring-0">
                     </div>
                     <p class="text-[11px] text-stone-500 mt-2 leading-relaxed">
@@ -201,7 +201,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                         <h3 class="font-serif font-bold text-base text-[#3B121C] flex items-center gap-2">
-                            <span>🎙️</span>
+                            <x-icon name="mic" class="h-5 w-5" />
                             <span>Konfigurasi Suara AI — Deepgram TTS & STS (Nova-3 + Flux / Aura-2)</span>
                         </h3>
                         <p class="text-[11px] text-stone-500">Suara customer service hotel yang sopan & berwibawa, otomatis menyesuaikan bahasa tamu (tanpa suara Google)</p>
@@ -213,7 +213,7 @@
                         </span>
                     @else
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
-                            <span>🔑</span>
+                            <x-icon name="key" class="h-4 w-4" />
                             Isi <code>DEEPGRAM_API_KEY</code> di file <code>.env</code>
                         </span>
                     @endif
@@ -256,7 +256,7 @@
         <div id="section-guest-register" class="bg-[#FBF8F1] border border-[#E5DAC4] rounded-3xl p-6 shadow-xs space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#EFE5D3] pb-3">
                 <div class="flex items-center gap-2.5">
-                    <span class="text-xl">👤</span>
+                    <x-icon name="user" class="h-5 w-5" />
                     <div>
                         <h2 class="font-serif text-lg font-bold text-[#3B121C]">Registrasi & Manajemen Akun Tamu (Oleh Admin)</h2>
                         <p class="text-xs text-stone-500">Daftarkan akun untuk tamu yang belum memiliki akun saat check-in di Front Desk atau dari daftar booking</p>
@@ -271,7 +271,7 @@
                 <!-- Form Daftarkan Tamu Baru -->
                 <div class="lg:col-span-5 bg-[#FAF5E8] border border-[#E5DAC4] rounded-2xl p-5 space-y-4">
                     <div>
-                        <h3 class="font-serif font-bold text-base text-[#3B121C]">➕ Daftarkan Akun Tamu Baru</h3>
+                        <h3 class="font-serif font-bold text-base text-[#3B121C]"><x-icon name="plus" class="inline h-4 w-4 mr-1" /> Daftarkan Akun Tamu Baru</h3>
                         <p class="text-[11px] text-stone-500">Booking tamu dengan email/nomor HP yang sama akan otomatis terhubung ke akun ini.</p>
                     </div>
 
@@ -295,7 +295,7 @@
                         <div>
                             <div class="flex items-center justify-between mb-1">
                                 <label for="admin-guest-password" class="block font-bold text-stone-700">Kata Sandi Sementara</label>
-                                <button type="button" onclick="generateGuestPassword()" class="text-[11px] font-bold text-[#571724] hover:underline">🎲 Buat Sandi Otomatis</button>
+                                <button type="button" onclick="generateGuestPassword()" class="text-[11px] font-bold text-[#571724] hover:underline"><x-icon name="sparkles" class="inline h-3.5 w-3.5 mr-1" /> Buat Sandi Otomatis</button>
                             </div>
                             <div class="relative">
                                 <input type="password" id="admin-guest-password" name="password" value="aegora2026" required minlength="6" class="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-[#FBF8F1] border border-[#DFCFA8] text-stone-800 focus:outline-none focus:border-[#571724]">
@@ -307,7 +307,7 @@
                         </div>
 
                         <button type="submit" class="w-full py-2.5 rounded-xl bg-[#571724] text-white font-bold hover:bg-[#430F1A] transition shadow-sm">
-                            ✓ Daftarkan Akun Tamu Sekarang
+                            <x-icon name="check" class="inline h-4 w-4 mr-1" /> Daftarkan Akun Tamu Sekarang
                         </button>
                     </form>
                 </div>
@@ -347,8 +347,8 @@
                                                 <p class="text-[11px] text-stone-500">{{ $guest->phone ?: '-' }}</p>
                                             </td>
                                             <td class="p-2.5 text-[11px] text-stone-600">
-                                                <span>💬 {{ $guest->conversations_count }} chat</span><br>
-                                                <span>🛎️ {{ $guest->bookings_count }} booking</span>
+                                                <span><x-icon name="chat" class="inline h-3 w-3" /> {{ $guest->conversations_count }} chat</span><br>
+                                                <span><x-icon name="bell" class="inline h-3 w-3" /> {{ $guest->bookings_count }} booking</span>
                                             </td>
                                             <td class="p-2.5">
                                                 <div class="flex items-center gap-1.5">
@@ -378,7 +378,7 @@
         <div class="bg-red-50/50 border border-red-200 rounded-3xl p-6 shadow-xs space-y-4">
             <div class="flex items-center justify-between border-b border-red-100 pb-3">
                 <div class="flex items-center gap-2">
-                    <span class="text-xl">🚨</span>
+                    <x-icon name="alert" class="h-5 w-5 text-red-700" />
                     <div>
                         <h2 class="font-serif text-lg font-bold text-red-900">Eskalasi Komplain Darurat (Live Sentiment Analysis)</h2>
                         <p class="text-xs text-red-700">Tamu yang terdeteksi komplain berat otomatis dialihkan ke Duty Manager</p>
@@ -437,7 +437,7 @@
         <div class="bg-[#FBF8F1] border border-[#E5DAC4] rounded-3xl p-6 shadow-xs space-y-4">
             <div class="flex items-center justify-between border-b border-[#EFE5D3] pb-3">
                 <div class="flex items-center gap-2">
-                    <span class="text-xl">🧹</span>
+                    <x-icon name="broom" class="h-5 w-5" />
                     <div>
                         <h2 class="font-serif text-lg font-bold text-[#3B121C]">Tiket Permintaan Fasilitas Instan (Housekeeping)</h2>
                         <p class="text-xs text-stone-500">Permintaan handuk, sikat gigi, sabun, dan kebutuhan kamar lainnya yang diketik tamu di chat</p>
@@ -496,7 +496,7 @@
         <div id="section-bookings" class="bg-[#FBF8F1] border border-[#E5DAC4] rounded-3xl p-6 shadow-xs space-y-4">
             <div class="flex items-center justify-between border-b border-[#EFE5D3] pb-3">
                 <div class="flex items-center gap-2">
-                    <span class="text-xl">🛎️</span>
+                    <x-icon name="bell" class="h-5 w-5" />
                     <div>
                         <h2 class="font-serif text-lg font-bold text-[#3B121C]">Daftar Formulir Booking Tamu (Lead Reservasi)</h2>
                         <p class="text-xs text-stone-500">Tamu yang telah mengisi form booking di chat untuk difollow-up via WhatsApp atau dibuatkan akun jika belum terdaftar</p>
@@ -548,7 +548,7 @@
                                     <td class="py-2.5 text-stone-500">{{ $bkg->check_in_date->format('d/m/Y') }} – {{ $bkg->check_out_date->format('d/m/Y') }}</td>
                                     <td class="py-2.5">
                                         @if ($hasAccount)
-                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">✓ Punya Akun</span>
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800"><x-icon name="check" class="inline h-3 w-3" /> Punya Akun</span>
                                         @else
                                             <button type="button" onclick="prefillGuestRegistration('{{ addslashes($bkg->guest_name) }}', '{{ addslashes($bkg->guest_phone) }}', '{{ addslashes($bkg->guest_email ?? '') }}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-[#571724] border border-amber-300 font-bold text-[10px] hover:bg-amber-200 transition">
                                                 + Buatkan Akun
@@ -557,7 +557,7 @@
                                     </td>
                                     <td class="py-2.5">
                                         <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $bkg->guest_phone) }}?text={{ urlencode('Halo Bapak/Ibu ' . $bkg->guest_name . ', kami dari Tim Reservasi ' . $hotelName . ' menindaklanjuti kode booking ' . $bkg->booking_code . '...') }}" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-semibold text-[11px] hover:bg-emerald-800 transition inline-flex items-center gap-1">
-                                            <span>💬 Chat WA</span>
+                                            <span><x-icon name="chat" class="inline h-3.5 w-3.5" /> Chat WA</span>
                                         </a>
                                     </td>
                                 </tr>
@@ -572,7 +572,7 @@
         <div id="section-knowledge-base" class="bg-[#FBF8F1] border border-[#E5DAC4] rounded-3xl p-6 shadow-xs space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#EFE5D3] pb-3">
                 <div class="flex items-center gap-2.5">
-                    <span class="text-xl">🏨</span>
+                    <x-icon name="building" class="h-5 w-5" />
                     <div>
                         <h2 class="font-serif text-lg font-bold text-[#3B121C]">Kelola Data Hotel & Knowledge Base AI (PRD Modul 3)</h2>
                         <p class="text-xs text-stone-500">Perubahan data kamar, fasilitas, jam operasional, kebijakan, & FAQ di sini langsung menjadi sumber jawaban AI Concierge</p>
@@ -586,7 +586,7 @@
             <!-- Subsection A: Kelola Tipe Kamar -->
             <div class="space-y-3">
                 <div class="flex items-center justify-between">
-                    <h3 class="font-serif font-bold text-base text-[#3B121C]">🛏️ Daftar Tipe Kamar Resmi</h3>
+                    <h3 class="font-serif font-bold text-base text-[#3B121C]"><x-icon name="bed" class="inline h-4 w-4 mr-1" /> Daftar Tipe Kamar Resmi</h3>
                     <button type="button" onclick="document.getElementById('add-room-form-box').classList.toggle('hidden')" class="px-3 py-1.5 rounded-xl bg-[#571724] text-white text-xs font-semibold hover:bg-[#430F1A] transition">
                         + Tambah Tipe Kamar
                     </button>
@@ -678,7 +678,7 @@
             <!-- Subsection B: Kelola Knowledge Base (Fasilitas, Jam, Kebijakan, FAQ) -->
             <div class="space-y-3 pt-4 border-t border-[#EFE5D3]">
                 <div class="flex items-center justify-between">
-                    <h3 class="font-serif font-bold text-base text-[#3B121C]">📚 Knowledge Base Hotel (Fasilitas, Jam, Kebijakan & FAQ)</h3>
+                    <h3 class="font-serif font-bold text-base text-[#3B121C]"><x-icon name="book" class="inline h-4 w-4 mr-1" /> Knowledge Base Hotel (Fasilitas, Jam, Kebijakan & FAQ)</h3>
                     <button type="button" onclick="document.getElementById('add-kb-form-box').classList.toggle('hidden')" class="px-3 py-1.5 rounded-xl bg-[#571724] text-white text-xs font-semibold hover:bg-[#430F1A] transition">
                         + Tambah Info Hotel
                     </button>

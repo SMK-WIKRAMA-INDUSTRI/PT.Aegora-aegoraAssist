@@ -21,7 +21,8 @@
         <div class="flex items-center gap-1.5 sm:gap-2.5">
             <!-- Beranda Link -->
             <a href="{{ route('landing') }}" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-stone-700 text-xs font-semibold hover:bg-[#EFE7D4] transition border border-transparent hover:border-[#DFCFA8]">
-                <span>🏠 Beranda</span>
+                <x-icon name="building" class="h-3.5 w-3.5" />
+                <span>Beranda</span>
             </a>
 
             <!-- Hubungi Staf -->
@@ -41,7 +42,7 @@
             @auth
                 <!-- User Profile & Riwayat Chat -->
                 <a href="{{ route('profile') }}" title="Profil & Riwayat Percakapan" class="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F5EAD4] border border-[#DFCFA8] text-[#571724] hover:bg-[#ECE0C6] transition">
-                    <span>👤</span>
+                    <x-icon name="user" class="h-3.5 w-3.5" />
                     <span class="max-w-[80px] sm:max-w-[120px] truncate">{{ Auth::user()->name }}</span>
                 </a>
             @else

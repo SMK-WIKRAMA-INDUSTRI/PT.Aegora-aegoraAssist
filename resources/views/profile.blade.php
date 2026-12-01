@@ -27,7 +27,8 @@
 
             <div class="flex items-center gap-3">
                 <a href="{{ route('chat') }}" class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#571724] text-white hover:bg-[#430F1A] shadow-xs transition active:scale-95">
-                    <span>💬 Buka Chat Concierge</span>
+                    <x-icon name="chat" class="h-4 w-4" />
+                    <span>Buka Chat Concierge</span>
                 </a>
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
@@ -44,7 +45,7 @@
         
         @if (session('success'))
             <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm rounded-2xl p-4 flex items-center gap-2">
-                <span>✓</span>
+                <x-icon name="check" class="h-4 w-4" />
                 <span>{{ session('success') }}</span>
             </div>
         @endif
@@ -68,7 +69,7 @@
             </div>
             <div class="md:col-span-4 flex md:justify-end gap-3">
                 <button type="button" onclick="document.getElementById('edit-profile-modal').classList.remove('hidden')" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#FAF5E8] border border-[#DFCFA8] text-[#4A1521] hover:bg-[#F3EAD7] transition shadow-xs">
-                    ✏️ Edit Profil
+                    <x-icon name="edit" class="inline h-4 w-4 mr-1" /> Edit Profil
                 </button>
                 <a href="{{ route('chat') }}" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#571724] text-white hover:bg-[#430F1A] transition shadow-xs">
                     + Sesi Chat Baru
@@ -90,7 +91,7 @@
 
             @if ($conversations->isEmpty())
                 <div class="bg-[#FBF8F1] border border-dashed border-[#DFCFA8] rounded-3xl p-12 text-center space-y-4">
-                    <div class="text-4xl">💬</div>
+                    <x-icon name="chat" class="h-10 w-10 mx-auto text-[#8A6745]" />
                     <div class="space-y-1">
                         <h4 class="font-serif font-bold text-base text-[#3B121C]">Belum Ada Riwayat Percakapan</h4>
                         <p class="text-xs text-stone-500 max-w-sm mx-auto">Anda belum memulai obrolan dengan Aegora Assist. Mulai obrolan untuk memesan fasilitas, makanan, atau reservasi kamar.</p>
@@ -106,7 +107,7 @@
                             <div class="space-y-2">
                                 <div class="flex items-center justify-between text-[11px] text-stone-500">
                                     <span class="inline-flex items-center gap-1 font-semibold text-[#571724]">
-                                        <span>💬</span>
+                                        <x-icon name="chat" class="h-3.5 w-3.5" />
                                         <span>{{ $conv->messages_count }} Pesan</span>
                                     </span>
                                     <span>{{ $conv->updated_at->diffForHumans() }}</span>
@@ -147,48 +148,62 @@
             <div class="flex items-center justify-between border-b border-[#E9DFCE] pb-3">
                 <h3 class="font-serif text-lg font-bold text-[#3B121C]">Perbarui Profil Tamu</h3>
                 <button type="button" onclick="document.getElementById('edit-profile-modal').classList.add('hidden')" class="text-stone-400 hover:text-stone-700 p-1 rounded-lg">
-                    ✕
+                    <x-icon name="close" class="h-5 w-5" />
                 </button>
             </div>
 
             <form action="{{ route('profile.update') }}" method="POST" class="space-y-3.5 text-xs">
                 @csrf
+                @method('PUT')
                 <div>
                     <label class="block font-bold text-stone-700 mb-1">Nama Lengkap</label>
                     <input type="text" name="name" value="{{ old('name', $user->name) }}" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5EFE2] border border-[#DFCFA8] text-stone-800 focus:outline-none focus:border-[#571724]">
+                    @error('name') <p class="mt-1 text-red-700">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
                     <label class="block font-bold text-stone-700 mb-1">Nomor WhatsApp / HP</label>
                     <input type="tel" name="phone" value="{{ old('phone', $user->phone) }}" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5EFE2] border border-[#DFCFA8] text-stone-800 focus:outline-none focus:border-[#571724]">
+                    @error('phone') <p class="mt-1 text-red-700">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
                     <label class="block font-bold text-stone-700 mb-1">Alamat Email</label>
                     <input type="email" name="email" value="{{ old('email', $user->email) }}" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5EFE2] border border-[#DFCFA8] text-stone-800 focus:outline-none focus:border-[#571724]">
+                    @error('email') <p class="mt-1 text-red-700">{{ $message }}</p> @enderror
                 </div>
 
                 <div class="pt-2 border-t border-[#EFE5D3]">
-                    <label class="block font-bold text-stone-700 mb-1">Kata Sandi Baru (Opsional)</label>
-                    <div class="relative">
-                        <input type="password" id="profile-password" name="password" placeholder="Kosongkan jika tidak ingin diubah" class="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-[#F5EFE2] border border-[#DFCFA8] text-stone-800 focus:outline-none focus:border-[#571724]">
-                        <button type="button" onclick="toggleProfilePassword('profile-password', this)" aria-label="Tampilkan atau sembunyikan kata sandi" class="absolute inset-y-0 right-0 px-3 flex items-center text-stone-500 hover:text-[#571724]">
-                            <svg class="w-4 h-4 eye-open" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-                            <svg class="w-4 h-4 eye-closed hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg>
-                        </button>
-                    </div>
+                    <button type="button" id="toggle-password-fields" aria-controls="password-fields" aria-expanded="{{ $errors->has('password') || $errors->has('password_confirmation') ? 'true' : 'false' }}" class="font-semibold text-[#571724] hover:underline">
+                        Lupa kata sandi? Ubah kata sandi
+                    </button>
                 </div>
 
-                <div>
-                    <label class="block font-bold text-stone-700 mb-1">Konfirmasi Kata Sandi Baru</label>
-                    <div class="relative">
-                        <input type="password" id="profile-password-confirm" name="password_confirmation" placeholder="Ulangi kata sandi baru" class="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-[#F5EFE2] border border-[#DFCFA8] text-stone-800 focus:outline-none focus:border-[#571724]">
-                        <button type="button" onclick="toggleProfilePassword('profile-password-confirm', this)" aria-label="Tampilkan atau sembunyikan konfirmasi kata sandi" class="absolute inset-y-0 right-0 px-3 flex items-center text-stone-500 hover:text-[#571724]">
-                            <svg class="w-4 h-4 eye-open" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-                            <svg class="w-4 h-4 eye-closed hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg>
-                        </button>
+                <div id="password-fields" class="{{ $errors->has('password') || $errors->has('password_confirmation') ? '' : 'hidden' }} space-y-3.5">
+                    <div>
+                        <label class="block font-bold text-stone-700 mb-1">Kata Sandi Baru (Opsional)</label>
+                        <div class="relative">
+                            <input type="password" id="profile-password" name="password" placeholder="Kosongkan jika tidak ingin diubah" class="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-[#F5EFE2] border border-[#DFCFA8] text-stone-800 focus:outline-none focus:border-[#571724]">
+                            <button type="button" onclick="toggleProfilePassword('profile-password', this)" aria-label="Tampilkan atau sembunyikan kata sandi" class="absolute inset-y-0 right-0 px-3 flex items-center text-stone-500 hover:text-[#571724]">
+                                <svg class="w-4 h-4 eye-open" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                                <svg class="w-4 h-4 eye-closed hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg>
+                            </button>
+                        </div>
+                        @error('password') <p class="text-red-700">{{ $message }}</p> @enderror
                     </div>
-                </div>
+
+                    <div>
+                        <label class="block font-bold text-stone-700 mb-1">Konfirmasi Kata Sandi Baru</label>
+                        <div class="relative">
+                            <input type="password" id="profile-password-confirm" name="password_confirmation" placeholder="Ulangi kata sandi baru" class="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-[#F5EFE2] border border-[#DFCFA8] text-stone-800 focus:outline-none focus:border-[#571724]">
+                            <button type="button" onclick="toggleProfilePassword('profile-password-confirm', this)" aria-label="Tampilkan atau sembunyikan konfirmasi kata sandi" class="absolute inset-y-0 right-0 px-3 flex items-center text-stone-500 hover:text-[#571724]">
+                                <svg class="w-4 h-4 eye-open" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                                <svg class="w-4 h-4 eye-closed hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg>
+                            </button>
+                        </div>
+                        @error('password_confirmation') <p class="mt-1 text-red-700">{{ $message }}</p> @enderror
+                    </div>
+                    </div>
 
                 <div class="pt-2 flex justify-end gap-2.5">
                     <button type="button" onclick="document.getElementById('edit-profile-modal').classList.add('hidden')" class="px-4 py-2.5 rounded-xl border border-[#DFCFA8] text-stone-600 font-semibold hover:bg-[#F3EAD7]">
@@ -203,6 +218,16 @@
     </div>
 
     <script>
+        @if ($errors->any())
+            document.getElementById('edit-profile-modal').classList.remove('hidden');
+        @endif
+
+        document.getElementById('toggle-password-fields').addEventListener('click', function () {
+            const fields = document.getElementById('password-fields');
+            const isHidden = fields.classList.toggle('hidden');
+            this.setAttribute('aria-expanded', String(!isHidden));
+        });
+
         function toggleProfilePassword(inputId, btn) {
             const input = document.getElementById(inputId);
             if (!input) return;

@@ -33,7 +33,7 @@
                 @include('components.chat-bubble', [
                     'role' => 'assistant',
                     'time' => now()->format('H:i') . ' WIB',
-                    'content' => "Halo! Selamat datang di **Aegora Hotel & Hospitality** 🌿\n\nSaya **Aegora Assist**, AI Concierge pribadi Anda yang siaga melayani kebutuhan Anda 24/7:\n• 🧹 **Fasilitas Kamar:** Ketik contoh: *'Minta 2 handuk dan sikat gigi ke kamar 304'*\n• 🍽️ **Restoran & Spa:** Ketik contoh: *'Pesan Nasi Goreng ke kamar 201'* (Tagihan otomatis masuk ke folio kamar)\n• 🛎️ **Pemesanan Kamar:** Ketik *'Pesan Kamar'* untuk mengisi formulir reservasi instan\n• 📑 **Upload PDF:** Unggah voucher/dokumen reservasi via tombol lampiran di bawah.\n\nAda yang dapat kami bantu untuk kenyamanan Anda hari ini?",
+                    'content' => "Halo! Selamat datang di **Aegora Hotel & Hospitality**.\n\nSaya **Aegora Assist**, AI Concierge pribadi Anda yang siaga melayani kebutuhan Anda 24/7:\n• **Fasilitas Kamar:** Ketik contoh: *'Minta 2 handuk dan sikat gigi ke kamar 304'*\n• **Restoran & Spa:** Ketik contoh: *'Pesan Nasi Goreng ke kamar 201'* (Tagihan otomatis masuk ke folio kamar)\n• **Pemesanan Kamar:** Ketik *'Pesan Kamar'* untuk mengisi formulir reservasi instan\n• **Upload PDF:** Unggah voucher/dokumen reservasi via tombol lampiran di bawah.\n\nAda yang dapat kami bantu untuk kenyamanan Anda hari ini?",
                 ])
             </div>
 
@@ -76,7 +76,7 @@
             <div class="flex items-center justify-between border-b border-[#E9DFCE] pb-3">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-[#571724] text-amber-200 flex items-center justify-center font-bold text-lg">
-                        🛎️
+                        <x-icon name="bell" class="h-6 w-6" />
                     </div>
                     <div>
                         <h3 class="font-serif text-lg font-bold text-[#3B121C]">Formulir Reservasi Kamar</h3>
@@ -153,7 +153,7 @@
                 <!-- PRD BK-06: Ringkasan Estimasi Biaya & Konfirmasi Eksplisit -->
                 <div id="bkg-summary-box" class="bg-[#F4ECE0] border border-[#DFCFA8] rounded-2xl p-3.5 space-y-1.5 text-[11px] text-stone-700">
                     <div class="flex items-center justify-between font-bold text-[#3B121C]">
-                        <span>📋 Ringkasan Estimasi Pesanan</span>
+                        <span class="inline-flex items-center gap-1"><x-icon name="file" class="h-3.5 w-3.5" /> Ringkasan Estimasi Pesanan</span>
                         <span id="bkg-summary-nights">1 malam</span>
                     </div>
                     <div class="flex items-center justify-between">
@@ -191,7 +191,7 @@
             <div class="flex items-center justify-between border-b border-[#E9DFCE] pb-3">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-[#571724] text-amber-200 flex items-center justify-center font-bold">
-                        🏨
+                        <x-icon name="building" class="h-6 w-6" />
                     </div>
                     <div>
                         <h3 class="font-serif text-lg font-bold text-[#3B121C]" data-i18n="modal_staff_title">Hubungi Tim Resepsionis</h3>
@@ -212,7 +212,7 @@
             <div class="space-y-2.5 text-sm">
                 <a href="tel:0" class="flex items-center justify-between p-3.5 rounded-xl bg-[#F5EFE2] border border-[#E9DFC8] hover:bg-[#EFE8D6] transition">
                     <div class="flex items-center gap-3">
-                        <span class="text-lg">📞</span>
+                        <x-icon name="phone" class="h-5 w-5" />
                         <div>
                             <p class="font-semibold text-[#3B121C]" data-i18n="modal_intercom_title">Intercom Kamar</p>
                             <p class="text-xs text-stone-500" data-i18n="modal_intercom_desc">Tekan angka 0 untuk Front Desk</p>
@@ -223,7 +223,7 @@
 
                 <a href="https://wa.me/6281234567890" target="_blank" class="flex items-center justify-between p-3.5 rounded-xl bg-[#F5EFE2] border border-[#E9DFC8] hover:bg-[#EFE8D6] transition">
                     <div class="flex items-center gap-3">
-                        <span class="text-lg">💬</span>
+                        <x-icon name="chat" class="h-5 w-5" />
                         <div>
                             <p class="font-semibold text-[#3B121C]">WhatsApp Concierge</p>
                             <p class="text-xs text-stone-500" data-i18n="modal_wa_desc">+62 812-3456-7890 (Respon Cepat)</p>
@@ -234,7 +234,7 @@
 
                 <button type="button" id="request-staff-chat-btn" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#571724] text-white hover:bg-[#440F1B] transition shadow-xs">
                     <div class="flex items-center gap-3">
-                        <span class="text-lg">🛎️</span>
+                        <x-icon name="bell" class="h-5 w-5" />
                         <div class="text-left">
                             <p class="font-semibold" data-i18n="modal_request_title">Minta Panggilan Staf ke Kamar</p>
                             <p class="text-xs text-amber-200/80" data-i18n="modal_request_sub">Kirim notifikasi ke Duty Manager</p>

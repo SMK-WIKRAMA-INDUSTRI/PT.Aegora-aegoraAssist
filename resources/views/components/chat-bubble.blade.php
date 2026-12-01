@@ -62,7 +62,7 @@
                                     </h3>
                                 </div>
                                 <span class="self-start sm:self-end text-[11px] font-medium text-stone-200 bg-white/20 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/20">
-                                    🕒 {{ $facility['hours'] }}
+                                    <span class="inline-flex items-center gap-1"><x-icon name="clock" class="h-3 w-3" /> {{ $facility['hours'] }}</span>
                                 </span>
                             </div>
                         </div>
@@ -72,7 +72,7 @@
                             <div class="p-3.5 flex flex-wrap items-center gap-2 border-b border-[#EBE1CD] bg-[#F7F1E1]">
                                 @foreach ($facility['tags'] as $tag)
                                     <span class="inline-flex items-center gap-1 text-[11px] font-medium text-[#4A1521] bg-[#EFE5D3] border border-[#DFCFA8] px-2.5 py-1 rounded-full">
-                                        <span class="text-amber-700">✦</span>
+                                        <x-icon name="sparkles" class="h-3 w-3 text-amber-700" />
                                         {{ $tag }}
                                     </span>
                                 @endforeach
@@ -87,14 +87,14 @@
                                         <button type="button" 
                                                 data-action="{{ $act['action'] ?? '' }}" 
                                                 class="facility-action-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#571724] hover:bg-[#46111C] text-white text-xs font-semibold shadow-xs transition active:scale-95">
-                                            <span>📖</span>
+                                            <x-icon name="book" class="h-4 w-4" />
                                             <span>{{ $act['label'] }}</span>
                                         </button>
                                     @else
                                         <button type="button" 
                                                 data-action="{{ $act['action'] ?? '' }}" 
                                                 class="facility-action-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F0E6D2] hover:bg-[#E7DBC2] text-[#4A1521] border border-[#DFCFA8] text-xs font-semibold transition active:scale-95">
-                                            <span>{{ $loop->iteration == 2 ? '🍽️' : '🛎️' }}</span>
+                                            <x-icon :name="$loop->iteration == 2 ? 'utensils' : 'bell'" class="h-4 w-4" />
                                             <span>{{ $act['label'] }}</span>
                                         </button>
                                     @endif
@@ -108,7 +108,7 @@
                 <div class="pt-2 flex items-center justify-between border-t border-[#F2EADB] text-[11px] text-stone-400">
                     <div class="flex items-center gap-2">
                         <button type="button" class="speak-msg-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#F5EFE2] hover:bg-[#EAE0CB] text-[#571724] font-semibold transition" data-speak-lang="id" title="Dengarkan dengan Suara AI Deepgram">
-                            <span>🔊</span>
+                            <x-icon name="volume" class="h-3.5 w-3.5" />
                             <span>Dengarkan</span>
                         </button>
                         <span class="hidden sm:inline">Apakah informasi ini membantu Anda?</span>

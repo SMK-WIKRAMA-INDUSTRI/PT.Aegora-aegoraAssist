@@ -25,10 +25,10 @@
         <!-- Role Selector Tab -->
         <div class="grid grid-cols-2 p-1 bg-[#F0E7D3] rounded-2xl border border-[#DFCFA8] text-xs font-bold text-center">
             <button type="button" id="tab-user-btn" onclick="switchLoginMode('user')" class="py-2 rounded-xl transition shadow-xs bg-[#571724] text-white">
-                👤 Tamu / Tamu Hotel
+                <x-icon name="user" class="inline h-4 w-4 mr-1" /> Tamu / Tamu Hotel
             </button>
             <button type="button" id="tab-staff-btn" onclick="switchLoginMode('staff')" class="py-2 rounded-xl transition text-stone-600 hover:text-stone-900">
-                👔 Portal Staf
+                <x-icon name="building" class="inline h-4 w-4 mr-1" /> Portal Staf
             </button>
         </div>
 
@@ -91,7 +91,7 @@
 
         <!-- Quick Demo Hint -->
         <div class="bg-[#F3EAD5] border border-[#DECFA8] rounded-2xl p-3 text-center text-xs space-y-1">
-            <span class="font-bold text-[#571724] text-[11px] uppercase tracking-wide">💡 Akun Demo Siap Uji:</span>
+            <span class="inline-flex items-center gap-1 font-bold text-[#571724] text-[11px] uppercase tracking-wide"><x-icon name="sparkles" class="h-3.5 w-3.5" /> Akun Demo Siap Uji:</span>
             <p id="demo-hint-user" class="text-[11px] text-stone-600">Tamu: <code>tamu@aegora.com</code> | Pass: <code>password123</code></p>
             <p id="demo-hint-staff" class="text-[11px] text-stone-600 hidden">Staf: <code>admin@aegora.com</code> | Pass: <code>password123</code></p>
         </div>
